@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Login · No Background</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: transparent;
+    }
+
+    .ui-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .card {
+      pointer-events: auto;
+      background: rgba(12, 20, 30, 0.55);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-radius: 48px;
+      padding: 2.5rem 3rem;
+      width: 420px;
+      max-width: 90vw;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      color: #f0f4fa;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    .card::-webkit-scrollbar { width: 4px; }
+    .card::-webkit-scrollbar-track { background: transparent; }
+    .card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
+
+    h2 {
+      font-weight: 500;
+      font-size: 2.1rem;
+      margin: 0 0 0.25rem 0;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #e0f0ff, #7ab0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(70, 130, 255, 0.2);
+    }
+
+    .subhead {
+      margin-top: -0.2rem;
+      margin-bottom: 2rem;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: rgba(200, 225, 255, 0.7);
+      letter-spacing: 0.3px;
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(180, 210, 255, 0.5);
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.9rem 1rem 0.9rem 3rem;
+      background: rgba(8, 16, 28, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 60px;
+      font-size: 1rem;
+      color: #f0f6ff;
+      outline: none;
+      transition: all 0.2s;
+      box-sizing: border-box;
+      backdrop-filter: blur(4px);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    .input-group input:focus {
+      border-color: #4a8cff;
+      background: rgba(8, 16, 28, 0.7);
+      box-shadow: 0 0 0 4px rgba(74, 140, 255, 0.15);
+    }
+
+    .input-group input::placeholder {
+      color: rgba(180, 205, 255, 0.35);
+      font-weight: 300;
+    }
+
+    .input-group:focus-within i {
+      color: #7aafff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #3a7cff, #1a5adf);
+      border: none;
+      padding: 0.85rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 24px rgba(30, 80, 255, 0.3);
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(30, 80, 255, 0.6);
+      background: linear-gradient(145deg, #4a8cff, #2565e8);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 12px rgba(30, 80, 255, 0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.8rem 0 1.2rem;
+      color: rgba(200, 215, 255, 0.3);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    }
+
+    .social-grid {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 0.6rem;
+    }
+
+    .social-btn {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 40px;
+      padding: 0.6rem 1.2rem;
+      color: #e0ecff;
+      font-size: 0.85rem;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      background: rgba(10, 18, 28, 0.3);
+      letter-spacing: 0.3px;
+    }
+
+    .social-btn i { font-size: 1.1rem; width: 1.2rem; text-align: center; }
+
+    .social-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .social-btn.google i { color: #ea4335; }
+    .social-btn.github i { color: #f0f6fc; }
+    .social-btn.microsoft i { color: #00a4ef; }
+    .social-btn.twitter i { color: #1d9bf0; }
+
+    .toggle-text {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-weight: 300;
+      color: rgba(200, 215, 255, 0.5);
+      font-size: 0.9rem;
+    }
+
+    .toggle-text a {
+      color: #8ab7ff;
+      text-decoration: none;
+      font-weight: 400;
+      border-bottom: 1px dotted rgba(74, 140, 255, 0.3);
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .toggle-text a:hover { color: #b6d4ff; }
+
+    .msg {
+      text-align: center;
+      padding: 0.6rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+    }
+
+    .msg.show { display: block; }
+    .msg.error { background: rgba(255, 60, 60, 0.15); color: #ff7a7a; border: 1px solid rgba(255, 60, 60, 0.2); }
+    .msg.success { background: rgba(60, 255, 120, 0.1); color: #7aff9a; border: 1px solid rgba(60, 255, 120, 0.15); }
+    .msg.info { background: rgba(60, 140, 255, 0.12); color: #7ab7ff; border: 1px solid rgba(60, 140, 255, 0.15); }
+
+    .form-section { display: none; }
+    .form-section.active { display: block; }
+
+    .forgot-link {
+      text-align: right;
+      margin: -0.5rem 0 1.2rem;
+    }
+    .forgot-link a {
+      color: rgba(180, 210, 255, 0.6);
+      text-decoration: none;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .forgot-link a:hover { color: #b0d0ff; }
+
+    .back-link {
+      text-align: center;
+      margin-top: 1.2rem;
+    }
+    .back-link a {
+      color: rgba(180, 210, 255, 0.6);
+      text-decoration: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .back-link a:hover { color: #b0d0ff; }
+
+    .loading {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      color: rgba(255, 255, 255, 0.12);
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      font-weight: 300;
+      pointer-events: none;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.5rem; }
+      .social-btn { padding: 0.5rem 0.9rem; font-size: 0.8rem; }
+      .social-btn i { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div class="ui-container">
+    <div class="card">
+
+      <!-- Login Form -->
+      <div id="loginSection" class="form-section active">
+        <h2>Welcome back</h2>
+        <div class="subhead">Sign in to your account</div>
+        <div id="loginMsg" class="msg"></div>
+        <form id="loginForm" onsubmit="return false;">
+          <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="loginEmail" placeholder="Email" required />
+          </div>
+          <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="Password" required />
+          </div>
+          <div class="forgot-link">
+            <a onclick="showSection('forgotSection')">Forgot password?</a>
+          </div>
+          <button type="submit" id="loginBtn" class="btn-primary"><i class="fas fa-arrow-right-to-bracket" style="margin-right:10px;"></i>Sign In</button>
+        </form>
+        <div class="divider"><span class="divider-line"></span><span>OR</span><span class="divider-line"></span></div>
+        <div class="social-grid">
+          <a href="/auth/google/login" class="social-btn google"><i class="fab fa-google"></i> Google</a>
+          <a href="/auth/github/login" class="social-btn github"><i class="fab fa-github"></i> GitHub</a>
+          <a href="/auth/microsoft/login" class="social-btn microsoft"><i class="fab fa-microsoft"></i> Azure</a>
+          <a href="/auth/twitter/login" class="social-btn twitter"><i class="fab fa-twitter"></i> X</a>
+          <a href="/auth/discord/login" class="social-btn"><i class="fab fa-discord"></i> Discord</a>
+          <a href="/auth/apple/login" class="social-btn"><i class="fab fa-apple"></i> Apple</a>
+        </div>
+        <div class="toggle-text">Don't have an account? <a onclick="showSection('signupSection')">Sign up</a></div>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signupSection" class="form-section">
+        <h2>Create account</h2>
+        <div class="subhead">Join us today</div>
+        <div id="signupMsg" class="msg"></div>
+        <form id="signupForm" onsubmit="return false;">
+          <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="signupName" placeholder="Full Name" required />
+          </div>
+          <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="signupEmail" placeholder="Email" required />
+          </div>
+          <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="signupPassword" placeholder="Password (min 6 chars)" required />
+          </div>
+          <button type="submit" id="signupBtn" class="btn-primary"><i class="fas fa-user-plus" style="margin-right:10px;"></i>Create Account</button>
+        </form>
+        <div class="divider"><span class="divider-line"></span><span>OR</span><span class="divider-line"></span></div>
+        <div class="social-grid">
+          <a href="/auth/google/login" class="social-btn google"><i class="fab fa-google"></i> Google</a>
+          <a href="/auth/github/login" class="social-btn github"><i class="fab fa-github"></i> GitHub</a>
+          <a href="/auth/microsoft/login" class="social-btn microsoft"><i class="fab fa-microsoft"></i> Azure</a>
+          <a href="/auth/twitter/login" class="social-btn twitter"><i class="fab fa-twitter"></i> X</a>
+          <a href="/auth/discord/login" class="social-btn"><i class="fab fa-discord"></i> Discord</a>
+          <a href="/auth/apple/login" class="social-btn"><i class="fab fa-apple"></i> Apple</a>
+        </div>
+        <div class="toggle-text">Already have an account? <a onclick="showSection('loginSection')">Sign in</a></div>
+      </div>
+
+      <!-- Forgot Password Form -->
+      <div id="forgotSection" class="form-section">
+        <h2>Reset password</h2>
+        <div class="subhead">Enter your email to receive a reset link</div>
+        <div id="forgotMsg" class="msg"></div>
+        <form id="forgotForm" onsubmit="return false;">
+          <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="forgotEmail" placeholder="Email" required />
+          </div>
+          <button type="submit" id="forgotBtn" class="btn-primary"><i class="fas fa-paper-plane" style="margin-right:10px;"></i>Send Reset Link</button>
+        </form>
+        <div class="back-link"><a onclick="showSection('loginSection')"><i class="fas fa-arrow-left" style="margin-right:6px;"></i>Back to Login</a></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="loading">✦ 3D Authentication</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script>
+    // --- Section Toggle ---
+    function showSection(id) {
+      document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.msg').forEach(m => { m.classList.remove('show'); m.textContent = ''; });
+    }
+
+    function showMsg(el, text, type) {
+      el.textContent = text;
+      el.className = 'msg show ' + type;
+    }
+
+    function setLoading(btn, loading) {
+      btn.disabled = loading;
+      btn.textContent = loading ? 'Processing...' : btn.dataset.originalText;
+    }
+
+    const API = 'http://localhost:5000';
+
+    // --- Login ---
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const msg = document.getElementById('loginMsg');
+      const btn = document.getElementById('loginBtn');
+
+      if (!email || !password) {
+        showMsg(msg, 'Please fill in all fields', 'error');
+        return;
+      }
+
+      setLoading(btn, true);
+      try {
+        const res = await fetch(API + '/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+          window.location.href = '/dashboard';
+        } else {
+          showMsg(msg, data.error || 'Login failed', 'error');
+        }
+      } catch (err) {
+        showMsg(msg, 'Cannot connect to server. Make sure the backend is running on port 5000.', 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    // --- Signup ---
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const msg = document.getElementById('signupMsg');
+      const btn = document.getElementById('signupBtn');
+
+      if (!name || !email || !password) {
+        showMsg(msg, 'Please fill in all fields', 'error');
+        return;
+      }
+      if (password.length < 6) {
+        showMsg(msg, 'Password must be at least 6 characters', 'error');
+        return;
+      }
+
+      setLoading(btn, true);
+      try {
+        const res = await fetch(API + '/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+          window.location.href = '/dashboard';
+        } else {
+          showMsg(msg, data.error || 'Signup failed', 'error');
+        }
+      } catch (err) {
+        showMsg(msg, 'Cannot connect to server.', 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    // --- Forgot Password ---
+    document.getElementById('forgotForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('forgotEmail').value.trim();
+      const msg = document.getElementById('forgotMsg');
+      const btn = document.getElementById('forgotBtn');
+
+      if (!email) {
+        showMsg(msg, 'Please enter your email', 'error');
+        return;
+      }
+
+      setLoading(btn, true);
+      try {
+        const res = await fetch(API + '/api/forgot-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showMsg(msg, data.message || 'Reset link sent!', 'success');
+        } else {
+          showMsg(msg, data.error || 'Email not found', 'error');
+        }
+      } catch (err) {
+        showMsg(msg, 'Cannot connect to server.', 'error');
+      } finally {
+        setLoading(btn, false);
+      }
+    });
+
+    // Store original button texts
+    document.querySelectorAll('.btn-primary').forEach(btn => {
+      btn.dataset.originalText = btn.innerHTML;
+    });
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'https://unpkg.com/three@0.128.0/examples/jsm/controls/OrbitControls.js';
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 1.0, 8);
+    camera.lookAt(0, 0.2, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.4;
+    controls.enableZoom = true;
+    controls.enablePan = false;
+    controls.maxPolarAngle = Math.PI / 2.3;
+    controls.minPolarAngle = Math.PI / 4.5;
+    controls.target.set(0, 0.2, 0);
+
+    const ambient = new THREE.AmbientLight(0x2a3a5a, 0.5);
+    scene.add(ambient);
+
+    const mainLight = new THREE.DirectionalLight(0xbfd9ff, 1.4);
+    mainLight.position.set(2, 5, 6);
+    mainLight.castShadow = true;
+    scene.add(mainLight);
+
+    const fillLight = new THREE.DirectionalLight(0xffb07a, 0.6);
+    fillLight.position.set(-4, 1, 3);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0x4a8cff, 0.5);
+    rimLight.position.set(-1, 0.5, -6);
+    scene.add(rimLight);
+
+    const pointLight1 = new THREE.PointLight(0x3a7cff, 0.9, 12);
+    pointLight1.position.set(2, 1.5, 3);
+    scene.add(pointLight1);
+
+    const pointLight2 = new THREE.PointLight(0xff6a4a, 0.5, 10);
+    pointLight2.position.set(-2.5, -0.5, 2);
+    scene.add(pointLight2);
+
+    const knotGeo = new THREE.TorusKnotGeometry(1.2, 0.4, 160, 20);
+    const knotMat = new THREE.MeshPhysicalMaterial({
+      color: 0x4a8cff,
+      emissive: 0x1a3a7a,
+      emissiveIntensity: 0.5,
+      metalness: 0.2,
+      roughness: 0.2,
+      clearcoat: 0.8,
+      clearcoatRoughness: 0.2,
+      transparent: true,
+      opacity: 0.95,
+    });
+    const knot = new THREE.Mesh(knotGeo, knotMat);
+    knot.position.set(0, 0.2, 0);
+    knot.castShadow = true;
+    scene.add(knot);
+
+    const glowSphere = new THREE.Mesh(
+      new THREE.SphereGeometry(1.45, 32, 16),
+      new THREE.MeshBasicMaterial({ color: 0x2a6aff, transparent: true, opacity: 0.08 })
+    );
+    glowSphere.position.set(0, 0.2, 0);
+    scene.add(glowSphere);
+
+    const ringMat = new THREE.MeshPhysicalMaterial({
+      color: 0x6a9fff, emissive: 0x1a3a6a, emissiveIntensity: 0.2,
+      metalness: 0.4, roughness: 0.3, transparent: true, opacity: 0.25, side: THREE.DoubleSide,
+    });
+    const ringPositions = [
+      { radius: 1.9, rotX: 0.8, rotY: 0.2, color: 0x6a9fff },
+      { radius: 2.2, rotX: -0.4, rotY: 0.9, color: 0x8ab7ff },
+      { radius: 1.6, rotX: 1.2, rotY: -0.5, color: 0x4a8cff },
+    ];
+    const rings = [];
+    ringPositions.forEach((r) => {
+      const mat = ringMat.clone();
+      mat.color.setHex(r.color);
+      const mesh = new THREE.Mesh(new THREE.TorusGeometry(r.radius, 0.025, 64, 32), mat);
+      mesh.position.set(0, 0.2, 0);
+      mesh.rotation.x = r.rotX;
+      mesh.rotation.y = r.rotY;
+      scene.add(mesh);
+      rings.push(mesh);
+    });
+
+    const orbMat = new THREE.MeshPhysicalMaterial({
+      color: 0x7ab7ff, emissive: 0x2a5a9a, emissiveIntensity: 0.6,
+      metalness: 0.1, roughness: 0.2, transparent: true, opacity: 0.7,
+    });
+    const orbs = [];
+    for (let i = 0; i < 18; i++) {
+      const size = 0.06 + Math.random() * 0.12;
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(size, 8, 8), orbMat.clone());
+      const radius = 2.0 + Math.random() * 1.8;
+      const angle = Math.random() * Math.PI * 2;
+      const height = (Math.random() - 0.5) * 2.8;
+      mesh.position.set(radius * Math.cos(angle), height + 0.2, radius * Math.sin(angle));
+      mesh.castShadow = true;
+      mesh.userData = { angle, radius, heightOffset: height, speed: 0.15 + Math.random() * 0.25, phase: Math.random() * 100 };
+      scene.add(mesh);
+      orbs.push(mesh);
+    }
+
+    function createParticles(count, radiusMin, radiusMax, size, colorBase) {
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        const r = radiusMin + Math.random() * (radiusMax - radiusMin);
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos((Math.random() * 2) - 1);
+        pos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+        pos[i*3+1] = r * Math.sin(phi) * Math.sin(theta) * 0.5 + 0.2;
+        pos[i*3+2] = r * Math.cos(phi);
+        const col = new THREE.Color().setHSL(colorBase + Math.random()*0.2, 0.8, 0.5 + Math.random()*0.4);
+        colors[i*3] = col.r; colors[i*3+1] = col.g; colors[i*3+2] = col.b;
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      return new THREE.Points(geo, new THREE.PointsMaterial({
+        size, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true,
+      }));
+    }
+
+    const particleSystem1 = createParticles(1200, 2.8, 5.0, 0.07, 0.55);
+    scene.add(particleSystem1);
+    const particleSystem2 = createParticles(600, 1.6, 2.6, 0.05, 0.65);
+    scene.add(particleSystem2);
+
+    const shapeMat = new THREE.MeshPhysicalMaterial({
+      color: 0x5a8cff, emissive: 0x1a3a6a, emissiveIntensity: 0.25,
+      metalness: 0.1, roughness: 0.3, transparent: true, opacity: 0.55,
+    });
+    const extraShapes = [];
+    for (let i = 0; i < 35; i++) {
+      let geo;
+      const type = i % 4;
+      if (type === 0) geo = new THREE.IcosahedronGeometry(0.09, 0);
+      else if (type === 1) geo = new THREE.OctahedronGeometry(0.08);
+      else if (type === 2) geo = new THREE.DodecahedronGeometry(0.07);
+      else geo = new THREE.TetrahedronGeometry(0.09);
+      const mesh = new THREE.Mesh(geo, shapeMat.clone());
+      const r = 2.0 + Math.random() * 2.2;
+      const angle = Math.random() * Math.PI * 2;
+      const height = (Math.random() - 0.5) * 3.0;
+      mesh.position.set(r * Math.cos(angle), height + 0.2, r * Math.sin(angle));
+      mesh.castShadow = true;
+      mesh.userData = { speed: 0.1 + Math.random() * 0.25, rotSpeed: 0.01 + Math.random() * 0.04, angle, radius: r, heightOffset: height };
+      scene.add(mesh);
+      extraShapes.push(mesh);
+    }
+
+    const gridHelper = new THREE.GridHelper(8, 30, 0x4a7aff, 0x2a4a8a);
+    gridHelper.position.y = -1.4;
+    gridHelper.material.transparent = true;
+    gridHelper.material.opacity = 0.12;
+    scene.add(gridHelper);
+
+    const bigRing = new THREE.Mesh(
+      new THREE.RingGeometry(2.6, 2.9, 64),
+      new THREE.MeshBasicMaterial({ color: 0x3a6aff, transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false })
+    );
+    bigRing.position.set(0, -0.2, 0);
+    bigRing.rotation.x = Math.PI / 2.5;
+    scene.add(bigRing);
+
+    const beamMat = new THREE.MeshBasicMaterial({ color: 0x4a8cff, transparent: true, opacity: 0.03, depthWrite: false });
+    for (let i = 0; i < 12; i++) {
+      const angle = (i / 12) * Math.PI * 2;
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.02, 1.8, 4), beamMat);
+      beam.position.set(1.8 * Math.cos(angle), -0.6, 1.8 * Math.sin(angle));
+      beam.rotation.x = Math.PI / 2.2;
+      beam.rotation.z = angle;
+      scene.add(beam);
+    }
+
+    let clock = new THREE.Clock();
+
+    function animate() {
+      const delta = clock.getDelta();
+      const elapsedTime = performance.now() / 1000;
+      controls.update();
+
+      knot.rotation.x = Math.sin(elapsedTime * 0.12) * 0.4;
+      knot.rotation.y += 0.006;
+      knot.rotation.z = Math.cos(elapsedTime * 0.08) * 0.15;
+
+      rings.forEach((ring, idx) => {
+        ring.rotation.y += 0.004 * (idx + 0.5);
+        ring.rotation.x += 0.001 * (idx % 2 === 0 ? 1 : -1);
+        ring.rotation.z = Math.sin(elapsedTime * 0.05 + idx) * 0.05;
+      });
+
+      orbs.forEach((orb) => {
+        const d = orb.userData;
+        d.angle += delta * d.speed * 0.3;
+        orb.position.x = d.radius * Math.cos(d.angle);
+        orb.position.z = d.radius * Math.sin(d.angle);
+        orb.position.y = d.heightOffset + Math.sin(elapsedTime * 0.6 + d.phase) * 0.3;
+      });
+
+      extraShapes.forEach((mesh) => {
+        const d = mesh.userData;
+        d.angle += delta * d.speed * 0.2;
+        mesh.position.x = d.radius * Math.cos(d.angle);
+        mesh.position.z = d.radius * Math.sin(d.angle);
+        mesh.position.y = d.heightOffset + Math.sin(elapsedTime * 0.4 + d.angle) * 0.2;
+        mesh.rotation.x += d.rotSpeed;
+        mesh.rotation.y += d.rotSpeed * 0.7;
+      });
+
+      particleSystem1.rotation.y += 0.0003;
+      particleSystem2.rotation.y -= 0.0004;
+      bigRing.rotation.z += 0.001;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    renderer.domElement.addEventListener('mousedown', () => { controls.autoRotate = false; });
+    renderer.domElement.addEventListener('mouseup', () => setTimeout(() => { controls.autoRotate = true; }, 2500));
+    renderer.domElement.addEventListener('touchstart', () => { controls.autoRotate = false; });
+    renderer.domElement.addEventListener('touchend', () => setTimeout(() => { controls.autoRotate = true; }, 2500));
+  </script>
+</body>
+</html>
