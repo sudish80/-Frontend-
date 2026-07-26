@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="100%" height="100%" fill="white"/>
+  
+  <!-- Title -->
+  <text x="400" y="30" font-size="18" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="bold" fill="#1a1a2e">System Architecture</text>
+
+  <!-- Frontend Layer -->
+  <rect x="30" y="55" width="740" height="120" rx="10" fill="#ede9fe" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="400" y="78" font-size="13" font-family="Arial, sans-serif" text-anchor="middle" font-weight="bold" fill="#5b21b6">Frontend (Three.js + Vanilla JS)</text>
+  
+  <rect x="55" y="90" width="150" height="70" rx="8" fill="#7c3aed" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="130" y="118" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">3D Scene</text>
+  <text x="130" y="135" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#e9d5ff">Torus Knot</text>
+  <text x="130" y="148" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#e9d5ff">Particles + Rings</text>
+  
+  <rect x="225" y="90" width="150" height="70" rx="8" fill="#7c3aed" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="300" y="118" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">Auth Forms</text>
+  <text x="300" y="135" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#e9d5ff">Login / Register</text>
+  <text x="300" y="148" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#e9d5ff">Forgot Password</text>
+  
+  <rect x="395" y="90" width="150" height="70" rx="8" fill="#7c3aed" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="470" y="118" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">Social OAuth</text>
+  <text x="470" y="135" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#e9d5ff">Google / GitHub</text>
+  <text x="470" y="148" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#e9d5ff">Microsoft / X</text>
+  
+  <rect x="565" y="90" width="180" height="70" rx="8" fill="#7c3aed" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="655" y="118" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">Glassmorphism UI</text>
+  <text x="655" y="135" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#e9d5ff">Blurred Card Overlay</text>
+  <text x="655" y="148" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#e9d5ff">Gradient Accents</text>
+
+  <!-- Arrow down -->
+  <line x1="400" y1="175" x2="400" y2="205" stroke="#94a3b8" stroke-width="2" marker-end="url(#archarr)"/>
+  <text x="420" y="195" font-size="10" font-family="Arial, sans-serif" fill="#64748b">HTTP/JWT</text>
+
+  <!-- Backend Layer -->
+  <rect x="30" y="205" width="740" height="100" rx="10" fill="#fef3c7" stroke="#fde68a" stroke-width="2"/>
+  <text x="400" y="228" font-size="13" font-family="Arial, sans-serif" text-anchor="middle" font-weight="bold" fill="#92400e">Backend (Flask + Authlib)</text>
+  
+  <rect x="55" y="240" width="170" height="50" rx="8" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+  <text x="140" y="262" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">Flask Server</text>
+  <text x="140" y="278" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#fef3c7">REST API Endpoints</text>
+  
+  <rect x="245" y="240" width="170" height="50" rx="8" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+  <text x="330" y="262" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">JWT Auth</text>
+  <text x="330" y="278" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#fef3c7">Access + Refresh</text>
+  
+  <rect x="435" y="240" width="170" height="50" rx="8" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+  <text x="520" y="262" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">Authlib</text>
+  <text x="520" y="278" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#fef3c7">OAuth 2.0 / OIDC</text>
+  
+  <rect x="625" y="240" width="130" height="50" rx="8" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+  <text x="690" y="262" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">bcrypt</text>
+  <text x="690" y="278" font-size="9" font-family="Arial, sans-serif" text-anchor="middle" fill="#fef3c7">Password Hash</text>
+
+  <!-- Arrow down -->
+  <line x1="400" y1="305" x2="400" y2="335" stroke="#94a3b8" stroke-width="2" marker-end="url(#archarr)"/>
+
+  <!-- Data Layer -->
+  <rect x="30" y="335" width="740" height="90" rx="10" fill="#d1fae5" stroke="#a7f3d0" stroke-width="2"/>
+  <text x="400" y="358" font-size="13" font-family="Arial, sans-serif" text-anchor="middle" font-weight="bold" fill="#065f46">Data Layer</text>
+  
+  <rect x="55" y="370" width="220" height="40" rx="8" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
+  <text x="165" y="395" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">SQLite Database</text>
+  
+  <rect x="305" y="370" width="190" height="40" rx="8" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
+  <text x="400" y="395" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">User Sessions</text>
+  
+  <rect x="525" y="370" width="230" height="40" rx="8" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
+  <text x="640" y="395" font-size="11" font-family="Arial, sans-serif" text-anchor="middle" fill="white" font-weight="bold">OAuth Account Links</text>
+
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="archarr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/>
+    </marker>
+  </defs>
+</svg>
